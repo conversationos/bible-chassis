@@ -4,6 +4,59 @@ All notable changes to `@conversationos/bible-chassis` are recorded
 here. The format follows [Keep a Changelog](https://keepachangelog.com/)
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] — 2026-05-17
+
+Components lift. The full chassis rendering surface is now in place —
+Reader, OperationalStrip, LiveBeat, LatestEpisodeCard, and
+CorrectionsList all rendered through `CustomerConfig`. A customer
+repo can now build a working bible against `@conversationos/bible-chassis`
+with just `customer.config.ts`, a Reader page, and the editions JSON.
+The page-component layer (in 0.4.0) replaces the last hand-authored
+Next.js routes with chassis-emitted page components.
+
+### Added
+
+- `src/lib/live.ts` — `useLiveState`, `useLatestEpisode`,
+  `formatCountdown`, `formatEpisodeDate`, `nextAirDateFromSchedule`,
+  and the supporting schedule parser. Lifted from
+  `mornings-live/lib/live.ts`. Now parameterized: callers pass
+  `apiBase` (or omit it for `DEFAULT_LIVE_API_BASE`).
+- `src/components/Reader.tsx` — the canonical Edition renderer.
+  Brand strings come from `config.brand.{fullTitle, tagline, colophon}`;
+  footer canonical from `config.domain.canonical`; cover image is
+  now an optional `coverImagePath` prop (graceful fallback when
+  omitted). Title accent splits on " with " so customers without
+  host lines render a single-line title.
+- `src/components/OperationalStrip.tsx` — live heartbeat + latest
+  episode in one strip. Takes optional `apiBase` from
+  `CustomerConfig.live`. Renders nothing on API failure (graceful
+  portability degradation per RFC §4.1).
+- `src/components/LiveBeat.tsx` — standalone heartbeat module.
+- `src/components/LatestEpisodeCard.tsx` — standalone latest-episode
+  module.
+- `src/components/CorrectionsList.tsx` — the dedicated corrections
+  list (used by the /corrections route in 0.4.0).
+- `src/components/index.ts` — components subpath wired:
+  `@conversationos/bible-chassis/components` exports every component
+  with usage examples in the JSDoc.
+- 8 NEW Reader parameterization tests (61 total). Render the Reader
+  against a synthetic non-MiTL customer config and assert that:
+  - brand strings come from config, not hardcoded
+  - footer canonical link points at the customer domain
+  - title accent splits correctly when " with " is present
+  - cover image is optional / gracefully omitted
+  - **NO MiTL-specific copy leaks through a non-MiTL render**
+    (the bit-flip guard for future regressions)
+- Dev deps: `react-dom`, `@testing-library/react`,
+  `@testing-library/dom`, `jsdom`. Per-file jsdom environment via
+  vitest `@vitest-environment jsdom` annotation.
+
+### Changed
+
+- `useLiveState({slug, schedule})` and `useLatestEpisode({slug})` now
+  also accept an optional `apiBase`. Default unchanged; backwards-
+  compatible for any caller already on these hooks.
+
 ## [0.2.0] — 2026-05-17
 
 Lib lift. Customer repos still cannot fully build against this version
@@ -79,15 +132,11 @@ the ConversationOS planning archive.
 
 ## Planned
 
-### [0.3.0] — components + pages, target: this week
+### [0.4.0] — page components + signing workflow, target: this week
 
-- Lift `components/Reader.tsx`, `components/OperationalStrip.tsx`,
-  `components/LiveBeat.tsx`, `components/LatestEpisodeCard.tsx`, and
-  `components/CorrectionsList.tsx` into the chassis.
-- Lift `lib/live.ts` (the React hooks; pairs with `<LiveBeat>`).
-- Lift the four route components (`app/page.tsx`, `app/edition/[version]`,
-  `app/edition/[version]/corrections`, `app/integrity`) into the
-  chassis as exported page components.
+- Lift the four route components (`app/page.tsx`,
+  `app/edition/[version]`, `app/edition/[version]/corrections`,
+  `app/integrity`) into the chassis as exported page components.
 - Generate the `sign-edition.yml` workflow template.
 - Byte-identical-output regression tests: re-render every existing
   MiTL Edition through the chassis and diff vs. today's mornings-live
