@@ -7,7 +7,12 @@
  * should go through the documented subpaths (`./build`, `./types`).
  */
 
-export { canonicalRoot, canonicalUrl } from './canonical.js'
+export {
+  canonicalRoot,
+  canonicalUrl,
+  seoCanonicalRoot,
+  seoCanonicalUrl,
+} from './canonical.js'
 export { asset, resolvePrefix } from './asset.js'
 export {
   DEFAULT_EDITIONS_DIR,
