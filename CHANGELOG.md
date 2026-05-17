@@ -4,6 +4,65 @@ All notable changes to `@conversationos/bible-chassis` are recorded
 here. The format follows [Keep a Changelog](https://keepachangelog.com/)
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] — 2026-05-17
+
+Pages + signing workflow lift. The chassis is now functionally
+complete — a customer repo can be a five-line wrapper per route,
+importing from `@conversationos/bible-chassis/pages` for the route
+components and `@conversationos/bible-chassis/build` for the
+signing workflow + bytes-mirror script. The only remaining 5A work
+before 1.0.0 is the byte-identical regression suite that runs MiTL's
+entire signed history through the chassis.
+
+### Added
+
+- `src/pages/ChassisHomePage.tsx` — the home route. Loads editions,
+  picks current, renders OperationalStrip + Reader.
+- `src/pages/ChassisEditionPage.tsx` — the `/edition/<version>`
+  permalink route. Exports `buildEditionStaticParams(config)` for
+  customer route files' `generateStaticParams`.
+- `src/pages/ChassisCorrectionsPage.tsx` — the
+  `/edition/<version>/corrections` route. Customer brand name
+  interpolated into the policy copy.
+- `src/pages/ChassisIntegrityPage.tsx` — the `/integrity` route.
+  Heavily parameterized:
+    * Brand name in lede + claims + "What is NOT attested"
+    * GitHub repo URL in workflow citation + Provenance Policy link
+    * Workflow filename in the OIDC subject example
+    * Verifier commands point at `<canonical>/editions/<v>.json` (or
+      `/issues/<v>.json` for legacy customers)
+    * Editions table reads from `loadEditions(config)`
+    * **Renders the signing-identity handoff timeline** when
+      `config.signing.handoffEvents` is non-empty (customer
+      transition history for press)
+    * Optional `verifierScript` prop embeds the full shell script
+- `src/pages/index.ts` — `@conversationos/bible-chassis/pages`
+  subpath wired.
+- `src/build/sign-edition-workflow.ts` — `signEditionWorkflow(config)`.
+  Generates a deterministic GitHub Actions YAML workflow for signing
+  editions with Sigstore + OpenTimestamps. Output is byte-identical
+  for the same config (no timestamps, no nondeterminism). Switches
+  between "issue" and "edition" terminology based on
+  `config.signing.workflow` filename so legacy MiTL stays coherent.
+- `src/build/sync-public-editions.ts` — `syncPublicEditions(config)`.
+  Build-time bytes-mirror script. Copies signed proof siblings
+  (`.json`, `.sha256`, `.sigstore`, `.ots`) from `editionsDir` to
+  `public/editions/` (or `public/issues/` for legacy MiTL) using
+  `copyFileSync` to preserve byte exactness. Throws if source dir
+  missing; creates destination dir if missing.
+- 18 NEW tests (79 total): 11 for the workflow generator (path,
+  OIDC subject, branch override, editionsDir, legacy MiTL
+  compatibility, determinism, pinned versions); 7 for the bytes-
+  mirror (byte-exact copy, skip non-proofs, legacy path, source-
+  missing throws).
+
+### Skipped on purpose
+
+- `app/legacy/page.tsx` is **NOT** lifted into the chassis. Its
+  content is customer-specific (founder bio, company history). It
+  stays in each customer's own app/ directory if they have a
+  pre-chassis landing page to preserve.
+
 ## [0.3.0] — 2026-05-17
 
 Components lift. The full chassis rendering surface is now in place —
@@ -132,18 +191,11 @@ the ConversationOS planning archive.
 
 ## Planned
 
-### [0.4.0] — page components + signing workflow, target: this week
+### [1.0.0] — first stable release
 
-- Lift the four route components (`app/page.tsx`,
-  `app/edition/[version]`, `app/edition/[version]/corrections`,
-  `app/integrity`) into the chassis as exported page components.
-- Generate the `sign-edition.yml` workflow template.
 - Byte-identical-output regression tests: re-render every existing
   MiTL Edition through the chassis and diff vs. today's mornings-live
   build.
-
-### [1.0.0] — first stable release
-
 - All types, components, pages, build helpers, and CLI commands
   fully stable and documented.
 - MiTL is on the chassis in production at mornings.live.
