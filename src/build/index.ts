@@ -61,3 +61,9 @@ export {
   type MintOverrides,
   type ShowPageInput,
 } from '../lib/index.js'
+
+export { signEditionWorkflow } from './sign-edition-workflow.js'
+export type { SignEditionWorkflowResult } from './sign-edition-workflow.js'
+
+export { syncPublicEditions } from './sync-public-editions.js'
+export type { SyncPublicEditionsResult } from './sync-public-editions.js'
