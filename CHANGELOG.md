@@ -4,6 +4,56 @@ All notable changes to `@conversationos/bible-chassis` are recorded
 here. The format follows [Keep a Changelog](https://keepachangelog.com/)
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.0.0] — 2026-05-17
+
+**First stable release.** The chassis is functionally complete and
+byte-stable for MiTL adoption. All Phase 5A goals delivered:
+
+- The full rendering surface (Reader, OperationalStrip, LiveBeat,
+  LatestEpisodeCard, CorrectionsList) is in place and driven by
+  `CustomerConfig`.
+- The full route layer (Home, Edition, Corrections, Integrity)
+  is in place, each customer page a five-line wrapper around a
+  chassis page component.
+- The signing pipeline generator and bytes-mirror helper are in
+  place; customers can spin up a new bible repo without touching
+  YAML or signing CLI scripts.
+- The byte-identical regression suite (this release) snapshots
+  every signed MiTL Edition (1.4 through 1.5.1) rendered through
+  the chassis. Subsequent PRs against the chassis must keep those
+  snapshots green or update them deliberately.
+
+MiTL adoption (Phase 5B) is now unblocked.
+
+### Added in 1.0.0
+
+- `test/fixtures/mitl/editions/*.json` — 7 MiTL Edition fixtures
+  (1.4, 1.4.1, 1.4.2, 1.4.3, 1.4.4, 1.5.0, 1.5.1). Copied verbatim
+  from `morningsinthelab/mornings-live/data/issues/`. These are
+  read-only artifacts; the chassis never mutates them.
+- `test/fixtures/mitl/customer-config.ts` — MiTL's `CustomerConfig`
+  fixture, modeling what MiTL will declare once it adopts the
+  chassis. Used by the regression suite to render fixtures.
+- `test/regression/mitl-editions.test.tsx` — the byte-identical
+  regression suite. Renders every MiTL Edition through the chassis
+  Reader, runs structural assertions, and snapshots the resulting
+  HTML. 8 tests, 7 snapshots.
+- One-shot cross-repo verification at adoption time (not in CI):
+  rendered Edition 1.5.1 through both the legacy mornings-live
+  Reader and the chassis Reader; 15/15 structural elements match.
+
+### What this release does NOT do
+
+- It does not publish to public npm. Publishing is a deliberate
+  one-time decision; the package becomes a stable external API the
+  moment it lands on npm. We publish at adoption time (start of
+  Phase 5B), not before.
+- It does not migrate `mornings-live` onto the chassis. That is
+  Phase 5B — the highest-risk step in the entire Phase 5 plan
+  because it has to preserve byte-identity for
+  `mornings.live/issues/<v>.json` URLs that are cited in already-
+  signed Sigstore + Rekor entries.
+
 ## [0.4.0] — 2026-05-17
 
 Pages + signing workflow lift. The chassis is now functionally

@@ -1,0 +1,391 @@
+{
+  "$schema": "../../lib/schema.ts#IssueSchema",
+  "edition": "1.5.0",
+  "editionLabel": "Canonical Edition",
+  "show": {
+    "slug": "mornings-in-the-lab",
+    "name": "Mornings in the Lab",
+    "fullTitle": "Mornings in the Lab with Keith, Jon & Friends",
+    "tagline": "with Keith, Jon & Friends",
+    "established": "March 11, 2024",
+    "city": "Winnipeg, Manitoba",
+    "season": "Season Three",
+    "schedule": "Mon–Fri · 8:00 AM ET",
+    "runtime": "120 minutes",
+    "format": "Live conversation",
+    "address": "mornings.live"
+  },
+  "publishedAt": "2026-05-15T22:00:00Z",
+  "lastRevised": "2026-05-15",
+  "supersedes": "1.4.4",
+  "corrections": [],
+  "sections": [
+    {
+      "num": "01",
+      "id": "the-show",
+      "title": "The Show",
+      "kicker": "What this is. In one breath.",
+      "body": "Mornings in the Lab is a live daily conversation show hosted by Keith, Jon & Friends — built for men who want more than surface-level content. Every weekday at 8:00 AM ET, we go live with real stories, real data, and real talk about accountability, mental health, faith, fitness, finance, family, and leadership. This is not a monologue. It is a conversation — raw, unscripted, and built around the topics that actually matter. No fluff, no scripts, no safe spaces. Just honest dialogue designed to challenge how you think and push you to grow.",
+      "highlights": [
+        "The only daily live morning show where Gen X men get up, get after it, and eliminate the snooze button from their life.",
+        "Live as proof of trust. Polish bullshit still smells like bullshit. That's why we go live."
+      ]
+    },
+    {
+      "num": "02",
+      "id": "why-it-exists",
+      "title": "Why It Exists",
+      "kicker": "The problem. The thesis. The promise.",
+      "paragraphs": [
+        "Because there was no morning show built for the man who already knows what he needs to do but keeps negotiating with himself about when to start. The therapy industry wasn't built for him. The hustle-porn space was selling him something that burned him out. His friends — the ones he has left — don't have the kind of conversations that help. So he drove to work alone with the radio on and nobody said the thing.",
+        "We built this show because men need a room where they can say what they actually mean — and hear it back without the performance layer. Not a safe space. A real space. Every morning, before the armor goes on. The profanity isn't a brand decision; it's what happens when men actually talk to each other. The live format isn't a tech choice; it's the only environment where you can't retreat into the edited version of yourself. The streak isn't a gamification trick; it's the daily proof that showing up is enough to compound.",
+        "Keith and Jon don't have it figured out. They have it in progress — on camera, every morning, same as you."
+      ]
+    },
+    {
+      "num": "03",
+      "id": "the-voice",
+      "title": "The Voice",
+      "kicker": "How the show actually sounds — phrasing, energy, and language rules.",
+      "pullQuotes": [
+        {
+          "quote": "Discipline starts where negotiation ends.",
+          "attribution": "Keith"
+        },
+        {
+          "quote": "When everything can be faked, trust becomes the whole game.",
+          "attribution": "Keith, #3033"
+        },
+        {
+          "quote": "Polish bullshit still smells like bullshit. That's why we go live.",
+          "attribution": "Keith, #3041"
+        },
+        {
+          "quote": "I have zero interest in being impressive. I'm only interested in being inevitable.",
+          "attribution": "Keith, #3009"
+        },
+        {
+          "quote": "Stop hitting snooze. You're training your brain to quit.",
+          "attribution": "Keith, #2108"
+        },
+        {
+          "quote": "Strong impresses people. Resilient gets your ass through Thursday.",
+          "attribution": "Keith"
+        },
+        {
+          "quote": "We always have permission to begin again.",
+          "attribution": "Keith"
+        },
+        {
+          "quote": "My glory days are right fucking now.",
+          "attribution": "Keith"
+        },
+        {
+          "quote": "Desire doesn't die from birthdays. It dies from reruns.",
+          "attribution": "Keith"
+        },
+        {
+          "quote": "Life stays disrespectful. You just stop being such an easy target.",
+          "attribution": "Jon"
+        }
+      ],
+      "catchphrases": [
+        "True story.",
+        "True motherfucking story.",
+        "Get up, get after it.",
+        "The handsome chief's outta here.",
+        "Discipline starts where negotiation ends.",
+        "It's called a fucking choice.",
+        "No hacks for hard work.",
+        "My glory days are right fucking now.",
+        "Strong impresses people. Resilient gets your ass through Thursday.",
+        "Life stays disrespectful. You just stop being such an easy target.",
+        "We always have permission to begin again.",
+        "I was just dumb enough to believe I could do it.",
+        "Desire doesn't die from birthdays. It dies from reruns.",
+        "Polish bullshit still smells like bullshit. That's why we go live.",
+        "When everything can be faked, trust becomes the whole game."
+      ],
+      "rules": {
+        "languagePolicy": {
+          "rating": "X",
+          "stance": "All language is welcome. This is an X-rated show. No bleeps, no edits, no cleanup. Hosts, guests, and characters speak how they actually speak. Profanity, vulgarity, sexual language, and frank adult vocabulary all ship as-is. The only filter is the Prime Directive — entertaining AND informing. If language earns its place in service of the truth, it ships. If it's lazy, performative, or filler, it gets cut for being weak — not for being dirty."
+        },
+        "energyAndStyle": {
+          "voice": "Direct, confrontational, warm underneath. Locker-room honest. Anti-therapy-speak. Profanity is structural, not decorative — spikes when a truth is being told the hosts believe fully. The show never lectures; it argues. Gen X men do not want permission to change — they want company while they do it.",
+          "energy": "High-caffeine at open, then deliberate. The show spikes to near-aggression when making a worldview point the hosts believe deeply — profanity concentrates here, not randomly. Arc: absurdist hook → real topic → philosophical riff → gut-punch one-liner → grace moment → CTA. Jon's energy is kinetic; Keith's is warm underneath. Free For All Friday drops to a locker-room register.",
+          "production": "Live is the product. 'Polish bullshit still smells like bullshit. That's why we go live.' AI characters (Preston & Sterling, Frankie & Tommy, Maya, Sophia, Grok) are integrated as cast members, not tech features. Production team (Jimmy, Melissa, Neiman) are named and credited on air. Errors are never apologized for; they are framed as proof that the room is real."
+        },
+        "sensitiveTerritory": "The show's X-rated, men's-mental-health context creates three zones that need extra care:\n\n(1) Men's mental health disclosures — Listeners share real things during live chat and call-ins. Keith models going first with vulnerability; the show must not shame, minimize, or drift into clinical territory. Tone is 'you belong here in the lab with us,' never 'have you considered therapy.'\n\n(2) Sexuality and desire — The show covers ED, marriage desire gaps, the Madonna-Whore complex, and male sexuality with locker-room directness. X-rated and explicit by design; the risk is crossing from honest to gratuitous or shame-inducing toward men whose sexuality has been affected by health issues.\n\n(3) Financial vulnerability — Listeners disclose bad investment decisions. Show calls out the pattern clearly but never shames the person. Moralizing at the individual crosses the line.\n\nStructural sensitive territory: live format errors are explicitly framed as proof of authenticity, not problems to apologize for."
+      },
+      "runningGags": [
+        {
+          "name": "It's Jimmy's Fault",
+          "description": "Any production error or off-brand moment is blamed on producer Jimmy — affectionately, never critically."
+        },
+        {
+          "name": "The Snooze Math",
+          "description": "Escalating calculations of time lost to snooze — nine minutes behind to 11 hours cumulative to 19 hours a year, 3 days of life."
+        },
+        {
+          "name": "Lola Needs to Shit",
+          "description": "Keith's dog Lola has made on-air cameos as closing excuse. Signals end-of-show looseness."
+        },
+        {
+          "name": "The Dumb Shit Award",
+          "description": "Recurring segment honoring absurd human behavior. Punches at behavior, not the person."
+        },
+        {
+          "name": "Preston & Sterling's Tandem Commentary",
+          "description": "AI character duo deliver scripted one-liners. Absurdist authority — they say what Keith would say, but funnier."
+        },
+        {
+          "name": "Frankie & Tommy's Pre-Show Reel",
+          "description": "AI comedy duo open recent episodes with a fast, punchy recap."
+        }
+      ],
+      "vocabulary": {
+        "People": [
+          {
+            "term": "Frankie & Tommy",
+            "definition": "AI character duo — irreverent cultural commentators who open recent episodes with a pre-show highlight reel recap. Punchy, sarcastic, slightly more extreme than the hosts. By #3036–#3043 they function as the show's comedy chorus."
+          },
+          {
+            "term": "Preston & Sterling",
+            "definition": "AI character duo — education and comedy tandem used for deep dive teasers, Morning Focus intros, and the Dumb Shit Award. Wry, faux-authoritative."
+          },
+          {
+            "term": "Maya (Maya Reyes)",
+            "definition": "AI character — emotional closer and Community Corner host. Delivers gut-check questions, audience story outros, and Center Stage guest bios when the guest is male."
+          },
+          {
+            "term": "Sophia",
+            "definition": "AI character — Center Stage bio voice for female guests. Frames credentials with empathy hook aimed at the male audience."
+          },
+          {
+            "term": "Marty (Marty SeamartyFit)",
+            "definition": "Early-era co-host / character — associated with the garbled affirmation jingle in the cold-open ritual. Present in older catalog episodes alongside Jordan Walsh."
+          },
+          {
+            "term": "Jimmy",
+            "definition": "The show's producer — named, credited, and affectionately blamed for every production error. His absence is acknowledged on air."
+          },
+          {
+            "term": "Dr. John Petrocelli / Petro",
+            "definition": "Resident Bullshit Professor — academic + street-smart BS detection expert. Friday segment 'Bullshit or No Bullshit.' Defining line: 'A liar knows the truth. A bullshitter doesn't care if it's true.'"
+          },
+          {
+            "term": "Brianna Bass",
+            "definition": "Recurring Tuesday guest — 'No Safe Words' segment on relationships, desire, and masculinity."
+          }
+        ],
+        "Concepts": [
+          {
+            "term": "The 13% / 87%",
+            "definition": "Show's moral binary: 13% want others to succeed; 87% will drag you down. Shorthand for content about tribe selection and ambition."
+          },
+          {
+            "term": "Monk Mode",
+            "definition": "Strategic withdrawal from social noise to focus on internal development and systems-building. Intentional quieting with a productive target."
+          },
+          {
+            "term": "The Coil",
+            "definition": "Jon Andersen's term for a strategic pullback that stores energy for a bigger leap forward."
+          },
+          {
+            "term": "Business Athlete",
+            "definition": "Primary audience identity label. The man who treats his body and his work with the same standards."
+          },
+          {
+            "term": "87/13 Check",
+            "definition": "Auditing your inner circle and current influences against the 13%/87% binary. Are the people around you building you or dragging you?"
+          },
+          {
+            "term": "Burned Out vs. Burned Up",
+            "definition": "Burned out = drained by something you stopped loving; burned up = used all your energy on something you loved. Show celebrates burned up; rejects burned out as identity."
+          },
+          {
+            "term": "Kindness Rising",
+            "definition": "Matt Roof's initiative — referenced as a show partnership. The show's belief that uncommon kindness is a competitive and spiritual edge for men."
+          },
+          {
+            "term": "The Streak",
+            "definition": "Daily check-in accountability metric. Visible proof of wake-up as community ritual."
+          }
+        ],
+        "Frameworks": [
+          {
+            "term": "The 6 Fs",
+            "definition": "Greg Scheinman's midlife alignment framework: Finance, Family, Fitness, Food, Fashion, Fun. Six domains where overindexing on one collapses the others."
+          },
+          {
+            "term": "ROE (Return on Energy)",
+            "definition": "Ian Harrison framework — evaluates outcomes against energy invested. Reframes burnout as misallocated energy, not too much work."
+          }
+        ],
+        "Segments": [
+          {
+            "term": "Accountability Check-In",
+            "definition": "Structural heartbeat of every episode — dedicated on-air moment where Keith asks the audience to name one thing they're committing to today."
+          },
+          {
+            "term": "Snooze Tracker",
+            "definition": "Live fixture at snoozetracker.mornings.live counting cumulative minutes lost to snooze hits. Anti-snooze philosophy as a live accountability game."
+          }
+        ]
+      }
+    },
+    {
+      "num": "08",
+      "id": "the-cast",
+      "title": "The Cast",
+      "kicker": "The voices in the room — human and digital.",
+      "members": [
+        {
+          "slug": "keith",
+          "name": "Keith",
+          "role": "Host · Goes first with the confession",
+          "type": "host",
+          "portrait": ""
+        },
+        {
+          "slug": "jon",
+          "name": "Jon Andersen",
+          "role": "Co-host · The gut-punch closer",
+          "type": "host",
+          "portrait": ""
+        },
+        {
+          "slug": "preston",
+          "name": "Preston",
+          "role": "AI cast · Education tandem (with Sterling)",
+          "type": "ai",
+          "portrait": ""
+        },
+        {
+          "slug": "sterling",
+          "name": "Sterling",
+          "role": "AI cast · Education tandem (with Preston)",
+          "type": "ai",
+          "portrait": ""
+        },
+        {
+          "slug": "frankie",
+          "name": "Frankie",
+          "role": "AI cast · Pre-show chorus (with Tommy)",
+          "type": "ai",
+          "portrait": ""
+        },
+        {
+          "slug": "tommy",
+          "name": "Tommy",
+          "role": "AI cast · Pre-show chorus (with Frankie)",
+          "type": "ai",
+          "portrait": ""
+        },
+        {
+          "slug": "maya-reyes",
+          "name": "Maya Reyes",
+          "role": "AI cast · Community Corner host",
+          "type": "ai",
+          "portrait": ""
+        },
+        {
+          "slug": "sophia",
+          "name": "Sophia",
+          "role": "AI cast · Center Stage bios",
+          "type": "ai",
+          "portrait": ""
+        },
+        {
+          "slug": "brianna-bass",
+          "name": "Brianna Bass",
+          "role": "Tuesday variant · No Safe Words",
+          "type": "host",
+          "portrait": ""
+        },
+        {
+          "slug": "petrocelli",
+          "name": "Dr. John Petrocelli",
+          "role": "Friday variant · BS or No BS",
+          "type": "host",
+          "portrait": ""
+        },
+        {
+          "slug": "marty-seamartyfit",
+          "name": "Marty (SeamartyFit)",
+          "role": "Early co-host · Founding era",
+          "type": "host",
+          "portrait": "",
+          "status": "retired"
+        },
+        {
+          "slug": "jordan-walsh",
+          "name": "Jordan Walsh",
+          "role": "Early co-host · Founding era",
+          "type": "host",
+          "portrait": "",
+          "status": "retired"
+        }
+      ]
+    },
+    {
+      "num": "12",
+      "id": "origin",
+      "title": "Origin",
+      "kicker": "Where the show came from. What started it. Who it has been.",
+      "founding": "The show started in a garage — or close enough. Keith in a robe, sunglasses on, a coffee in hand, given complete liberty to be a fool for a few hours every single morning. That was the shtick, and it was completely sincere: 'I woke up, rolled over, threw my sunglasses on, put my robe on — I have liberty to act like a fool for a few hours every single morning, and that's the whole shtick.' Jon Andersen was there from the beginning — ex-world-champion powerlifter, Mexico-based, operating at a frequency most men gave up at 30. Marty SeamartyFit was an early co-host alongside Jordan Walsh. The format was looser, the production was minimal, and the mission was already locked: the only morning show to help men get their ass out of bed and go after those big audacious hairy goals.\n\nThe numbered episode series (#2019+) represents the show's mature structure — the chaos had been formalized into a repeatable chassis: cold open, welcome sequence, R-rated disclaimer, snooze-button callout, accountability check-in, Morning Loop, topic deep dive, Jon's lifestyle tip, Community Corner, and sign-off. Every element was already load-bearing by the time the numbers got high. The show had found its voice: warm underneath the aggression, locker-room honest, anti-therapy-speak, and obsessively live. The hotline made the community bidirectional. Matt Roof and Kindness Rising brought a partnership that signaled the show was building something larger than a content calendar.\n\nThe AI character era arrived organically, not strategically. John AI and Keith AI showed up first (#2107), and by #2108 there was an 'AI family' skit block. Grok became an on-air co-host and fact-checker. Preston & Sterling emerged as the education/comedy tandem. Frankie & Tommy became the irreverent pre-show chorus by the #3036+ era. Maya Reyes took over Community Corner as the emotional closer. Sophia handled Center Stage female-guest bios. The AI characters were never a tech feature — they were cast additions who obeyed the same voice register as everything else.\n\nBy the #3031–#3043 era, the show had arrived at a deliberate meta-narrative about itself: live presence in a synthetic-content world is not just a format choice — it's a worldview statement. 'When everything can be faked, trust becomes the whole game.' (#3033) 'Perfect is everywhere now. So we stop competing on polish and we compete on proof.' (#3041) Mornings in the Lab is not a podcast that sometimes goes live. It is a live show that sometimes gets clipped. The daily streak, the less-than-22-hours closer, Keith's personal cell number — all of it points at the same founding instinct: men need a room that's real, every morning, no matter what.",
+      "incitingIncident": "Keith woke up one morning, threw on his sunglasses and a robe, and committed to broadcasting live for a few hours every weekday — not because he had a show idea, but because no morning show was built for the man he was: someone who already knew what he needed to do but kept negotiating with himself about when to start. Episode 1 aired March 11, 2024.",
+      "incitingBackdrop": "/show/origin-inciting-backdrop-1.4.jpg",
+      "milestones": [
+        {
+          "year": "2024",
+          "date": "March 11, 2024",
+          "title": "Episode 1 of Mornings in the Lab",
+          "description": ""
+        },
+        {
+          "year": "2024",
+          "date": "2024-06-01",
+          "title": "Solo era — 'Keith & Friends'",
+          "description": "Co-host Nicole moves on. Keith carries the show under his own name with a rotating bench of friends. Format begins to formalize around the daily chassis that becomes MiTL v1."
+        },
+        {
+          "year": "2025",
+          "date": "2025-07-01",
+          "title": "Jon Andersen joins as permanent co-host",
+          "description": "Show renames to 'Mornings in the Lab with Keith, Jon & Friends.' The Keith-confession + Jon-gut-punch dynamic becomes the show's primary rhythm."
+        },
+        {
+          "year": "",
+          "date": "Episode #2107",
+          "title": "AI cast era begins",
+          "description": "John AI and Keith AI debut on air. By #2108 the AI family is a full skit block. Preston & Sterling and Frankie & Tommy follow as recurring cast."
+        },
+        {
+          "year": "2026",
+          "date": "2026-04-22",
+          "title": "Episode #3036 — Frankie & Tommy pre-show reel becomes structural",
+          "description": "The AI duo's recap-reel cold open is locked into the format permanently."
+        }
+      ],
+      "previouslyKnownAs": [
+        {
+          "name": "Mornings in the Lab with Keith & Nicole",
+          "period": "March 11, 2024 - June 1, 2024",
+          "reason": "Nicole Moved on"
+        },
+        {
+          "name": "Mornings in the Lab with Keith & Friends",
+          "period": "June 1, 2024 - July 1, 2025",
+          "reason": "Keith was running his own name"
+        },
+        {
+          "name": "Mornings in the Lab with Keith, Jon & Friends",
+          "period": "July, 2025 - Present Day",
+          "reason": "Present day name"
+        }
+      ]
+    }
+  ]
+}
