@@ -1,6 +1,6 @@
 {
   "name": "@conversationos/bible-chassis",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Rendering, signing, and verification chassis for ConversationOS customer bibles — the Show System of Record platform.",
   "license": "MIT",
   "author": "ConversationOS <mornings@bapl.ai>",

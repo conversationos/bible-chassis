@@ -46,89 +46,89 @@
  */
 export interface EditionShow {
   /** Stable slug. Matches `CustomerConfig.slug`. */
-  readonly slug: string
+  slug: string
 
   /** Show name as it should appear in this edition's body. */
-  readonly name: string
+  name: string
 
   /** Full display title (host names spelled out). */
-  readonly fullTitle: string
+  fullTitle: string
 
   /** One-line description for this edition. */
-  readonly tagline: string
+  tagline: string
 
   /** When the show was established. Free-form display string. */
-  readonly established: string
+  established: string
 
   /** City the show is produced in. */
-  readonly city: string
+  city: string
 
   /** Season label. e.g. "Season Three". */
-  readonly season: string
+  season: string
 
   /** Public-facing schedule string. e.g. "M–F · 8:00am ET". */
-  readonly schedule: string
+  schedule: string
 
   /** Runtime per episode as displayed. e.g. "120 min". */
-  readonly runtime: string
+  runtime: string
 
   /** Format descriptor. e.g. "Live conversation". */
-  readonly format: string
+  format: string
 
   /** Production address or studio location, as displayed. */
-  readonly address: string
+  address: string
 }
 
 export interface PullQuote {
-  readonly quote: string
-  readonly attribution: string
+  quote: string
+  attribution: string
   /** Optional asset key for a backdrop plate. */
-  readonly plate?: string
+  plate?: string
 }
 
 export interface VocabEntry {
-  readonly term: string
-  readonly definition: string
+  term: string
+  definition: string
 }
 
 export interface Rules {
-  readonly languagePolicy?: { readonly rating: string; readonly stance: string }
-  readonly energyAndStyle?: {
-    readonly voice: string
-    readonly energy: string
-    readonly production: string
+  languagePolicy?: { rating: string; stance: string }
+  energyAndStyle?: {
+    voice: string
+    energy: string
+    production: string
   }
-  readonly sensitiveTerritory?: string
+  sensitiveTerritory?: string
 }
 
 export interface RunningGag {
-  readonly name: string
-  readonly description: string
+  name: string
+  description: string
 }
 
 export interface CastMember {
-  readonly slug: string
-  readonly name: string
-  readonly role: string
-  readonly type: 'host' | 'guest' | 'ai'
-  readonly status?: 'retired' | 'active'
+  slug: string
+  name: string
+  role: string
+  type: 'host' | 'guest' | 'ai'
+  status?: 'retired' | 'active'
   /** Asset key for the cast portrait. Resolved by `resolveAsset()`. */
-  readonly portrait: string
+  portrait: string
 }
 
 export interface Milestone {
-  readonly year: string
-  readonly date: string
-  readonly title: string
-  readonly description: string
+  year: string
+  date: string
+  title: string
+  description: string
   /** Optional asset key for an era plate / backdrop image. */
-  readonly plate?: string
+  plate?: string
 }
 
 export interface PreviousName {
-  readonly name: string
-  readonly period: string
-  readonly reason: string
+  name: string
+  period: string
+  reason: string
 }
 
 /**
@@ -143,24 +143,24 @@ export interface PreviousName {
  * shape is present and renders accordingly.
  */
 export interface Section {
-  readonly num: string
-  readonly id: string
-  readonly title: string
-  readonly kicker: string
-  readonly body?: string
-  readonly highlights?: ReadonlyArray<string>
-  readonly paragraphs?: ReadonlyArray<string>
-  readonly pullQuotes?: ReadonlyArray<PullQuote>
-  readonly catchphrases?: ReadonlyArray<string>
-  readonly rules?: Rules
-  readonly runningGags?: ReadonlyArray<RunningGag>
-  readonly vocabulary?: Readonly<Record<string, ReadonlyArray<VocabEntry>>>
-  readonly members?: ReadonlyArray<CastMember>
-  readonly founding?: string
-  readonly incitingIncident?: string
-  readonly incitingBackdrop?: string
-  readonly milestones?: ReadonlyArray<Milestone>
-  readonly previouslyKnownAs?: ReadonlyArray<PreviousName>
+  num: string
+  id: string
+  title: string
+  kicker: string
+  body?: string
+  highlights?: ReadonlyArray<string>
+  paragraphs?: ReadonlyArray<string>
+  pullQuotes?: ReadonlyArray<PullQuote>
+  catchphrases?: ReadonlyArray<string>
+  rules?: Rules
+  runningGags?: ReadonlyArray<RunningGag>
+  vocabulary?: Readonly<Record<string, ReadonlyArray<VocabEntry>>>
+  members?: ReadonlyArray<CastMember>
+  founding?: string
+  incitingIncident?: string
+  incitingBackdrop?: string
+  milestones?: ReadonlyArray<Milestone>
+  previouslyKnownAs?: ReadonlyArray<PreviousName>
 }
 
 /**
@@ -180,22 +180,22 @@ export interface Section {
  */
 export interface Correction {
   /** Version this correction is against. */
-  readonly correctsIssue: string
+  correctsIssue: string
 
   /** Dot-path of the corrected field. e.g. "show.schedule". */
-  readonly field: string
+  field: string
 
   /** What the prior Edition said. */
-  readonly previousValue: string
+  previousValue: string
 
   /** What this Edition says now. */
-  readonly correctedValue: string
+  correctedValue: string
 
   /** Plain-English explanation of why the correction is being filed. */
-  readonly note: string
+  note: string
 
   /** ISO date the correction was made. */
-  readonly correctedAt: string
+  correctedAt: string
 }
 
 /**
@@ -205,25 +205,25 @@ export interface Correction {
  */
 export interface Edition {
   /** Edition version string. Always populated by the loader. */
-  readonly edition: string
+  edition: string
 
   /** Display label. e.g. "Canonical Edition". */
-  readonly editionLabel: string
+  editionLabel: string
 
-  readonly show: EditionShow
+  show: EditionShow
 
   /** ISO timestamp the Edition was published. */
-  readonly publishedAt: string
+  publishedAt: string
 
   /** ISO date of the last revision. */
-  readonly lastRevised: string
+  lastRevised: string
 
   /** The previous Edition this one supersedes, if any. */
-  readonly supersedes?: string
+  supersedes?: string
 
-  readonly corrections?: ReadonlyArray<Correction>
+  corrections?: ReadonlyArray<Correction>
 
-  readonly sections: ReadonlyArray<Section>
+  sections: ReadonlyArray<Section>
 }
 
 /**
@@ -232,15 +232,15 @@ export interface Edition {
  * normalizes.
  */
 export interface RawEdition {
-  readonly edition?: string
-  readonly issue?: string
-  readonly editionLabel?: string
-  readonly show: EditionShow
-  readonly publishedAt: string
-  readonly lastRevised: string
-  readonly supersedes?: string
-  readonly corrections?: ReadonlyArray<Correction>
-  readonly sections: ReadonlyArray<Section>
+  edition?: string
+  issue?: string
+  editionLabel?: string
+  show: EditionShow
+  publishedAt: string
+  lastRevised: string
+  supersedes?: string
+  corrections?: ReadonlyArray<Correction>
+  sections: ReadonlyArray<Section>
 }
 
 /**
