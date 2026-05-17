@@ -31,6 +31,8 @@ export {
   canonicalRoot,
   canonicalUrl,
   resolvePrefix,
+  seoCanonicalRoot,
+  seoCanonicalUrl,
 
   // Edition loader (build-time)
   getAllEditionVersions,

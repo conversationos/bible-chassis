@@ -11,6 +11,8 @@ export type {
   BrandConfig,
   CustomerConfig,
   DomainConfig,
+  IntegrityConfig,
+  IntegrityDisclosure,
   LegacyConfig,
   LiveDataConfig,
   NetworkConfig,

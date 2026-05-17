@@ -106,6 +106,16 @@ export function ChassisIntegrityPage({
   const repoUrl = `https://github.com/${config.signing.repo}`
   const workflow = config.signing.workflow ?? 'sign-edition.yml'
 
+  // Verifier script citation filename. Defaults to the chassis-native
+  // "verify-edition.sh" but customers with a pre-chassis published
+  // verifier (MiTL: "verify-issue.sh") override via
+  // `config.legacy.verifierScriptName`. The filename is a citation;
+  // it does NOT change which commands the verifier runs.
+  const verifierScriptName =
+    config.legacy?.verifierScriptName ?? 'verify-edition.sh'
+
+  const disclosures = config.integrity?.disclosures ?? []
+
   return (
     <main className="shell integrity">
       <header className="integrity__header">
@@ -197,8 +207,8 @@ export function ChassisIntegrityPage({
         {verifierScript && (
           <p className="integrity__note">
             A single script that does all four is below. Save it as{' '}
-            <code>verify-edition.sh</code> and run{' '}
-            <code>bash verify-edition.sh {exampleVersion}</code>.
+            <code>{verifierScriptName}</code> and run{' '}
+            <code>bash {verifierScriptName} {exampleVersion}</code>.
           </p>
         )}
       </section>
@@ -261,6 +271,22 @@ export function ChassisIntegrityPage({
         )}
       </section>
 
+      {/* Customer-specific integrity disclosures. Renders between
+          "Editions on the record" and "The verifier script" so the
+          honest-context framing reaches readers before the verifier
+          how-to. One <section> per disclosure, in declaration order.
+          Body is rendered via dangerouslySetInnerHTML so customers
+          can include inline links and <code> tags. */}
+      {disclosures.map((d, i) => (
+        <section className="integrity__section" key={`disclosure-${i}`}>
+          <h2>{d.title}</h2>
+          <div
+            className="integrity__disclosure"
+            dangerouslySetInnerHTML={{ __html: d.body }}
+          />
+        </section>
+      ))}
+
       {/* Signing-identity handoff timeline. Only renders when the
           customer has documented at least one handoff event (Option 2
           → Option 1 transfer, or any other repo rename). Press
@@ -297,10 +323,10 @@ export function ChassisIntegrityPage({
         <section className="integrity__section">
           <h2>The verifier script</h2>
           <p>
-            Copy this to <code>verify-edition.sh</code>. The same file
-            lives in the repository at{' '}
-            <a href={`${repoUrl}/blob/main/scripts/verify-edition.sh`}>
-              scripts/verify-edition.sh
+            Copy this to <code>{verifierScriptName}</code>. The same
+            file lives in the repository at{' '}
+            <a href={`${repoUrl}/blob/main/scripts/${verifierScriptName}`}>
+              scripts/{verifierScriptName}
             </a>
             .
           </p>

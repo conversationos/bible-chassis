@@ -61,10 +61,38 @@ export interface DomainConfig {
    * Customer's own canonical domain. e.g.
    * "https://mornings.live" or "https://bible.whatthetruck.live".
    *
-   * This is the URL the bible cites itself at. Press citations point
-   * here. JSON-LD @id points here. Sitemap origin points here.
+   * This is the URL the bible cites itself at in user-facing copy:
+   * footer "go to the bible" link, integrity-page hostname citations,
+   * portability statements ("you can host this bible at...").
+   *
+   * If `seoCanonical` is NOT set, this URL is ALSO used as the SEO
+   * canonical (i.e. emitted as `<link rel="canonical">`, `og:url`,
+   * `og:image`, `twitter:image`). When `seoCanonical` IS set, that
+   * field takes over for those SEO surfaces and `canonical` is used
+   * only for the human-facing surfaces above.
    */
   readonly canonical: string
+
+  /**
+   * Optional SEO-canonical URL. Set when the bible is dual-branded:
+   * served at `canonical` (the customer's own domain) AND mirrored on
+   * a network mount, with the network mount as the SEO-canonical
+   * surface that crawlers and share-cards should attribute authority
+   * to.
+   *
+   * Example (MiTL):
+   *   canonical    = "https://mornings.live"
+   *   seoCanonical = "https://mornings.network/shows/mornings-in-the-lab/bible"
+   *
+   * When set, the chassis emits this URL for `<link rel="canonical">`,
+   * `og:url`, `og:image`, `twitter:image`, and the `metadataBase`.
+   * Press citations, footer link, JSON-LD @id, and integrity-page
+   * hostname citations still use `canonical`.
+   *
+   * When unset, `canonical` is used for both human-facing surfaces
+   * AND SEO surfaces (single-host customers).
+   */
+  readonly seoCanonical?: string
 
   /**
    * Optional Vercel-deployment URL the build artifact also resolves
@@ -194,6 +222,59 @@ export interface LegacyConfig {
    * stability is part of the trust statement.
    */
   readonly publicIssuesPath?: boolean
+
+  /**
+   * Optional verifier script filename to cite in the integrity page
+   * and download-instruction copy. Defaults to "verify-edition.sh"
+   * (the chassis-native name).
+   *
+   * Set this when the customer has a pre-chassis published verifier
+   * with a different filename that they've cited publicly. MiTL sets
+   * "verify-issue.sh" because that's the filename in their published
+   * `docs/PROVENANCE.md` and Rekor verifier instructions.
+   *
+   * The filename is purely a citation — it does NOT change which
+   * commands the verifier runs, nor which bytes it verifies against.
+   */
+  readonly verifierScriptName?: string
+}
+
+/**
+ * A plain-language disclosure block rendered on the `/integrity` page
+ * between "Editions on the record" and "The verifier script".
+ *
+ * Use these for customer-specific honesty statements that don't fit
+ * the chassis-default integrity copy. Common cases:
+ *
+ *   - Retroactively-minted editions (signature `iat` is later than the
+ *     date the content covers; explain why and disclose timing).
+ *   - Signing-identity migrations beyond the simple handoff event.
+ *   - Provenance notes about embedded third-party content.
+ *
+ * Rendered verbatim. `body` is plain prose; use HTML sparingly (links
+ * and inline code are the common cases). Both fields are typed as
+ * strings; the chassis renders `body` via `dangerouslySetInnerHTML`
+ * so customers control the markup precisely.
+ */
+export interface IntegrityDisclosure {
+  /** Section heading. Plain text, no markup. */
+  readonly title: string
+
+  /** Section body. May contain inline HTML (paragraphs, links, code). */
+  readonly body: string
+}
+
+/**
+ * Integrity-page configuration. Controls customer-specific content
+ * rendered around the chassis-default integrity scaffolding.
+ */
+export interface IntegrityConfig {
+  /**
+   * Customer-specific disclosure sections rendered between "Editions
+   * on the record" and "The verifier script". One <section> per entry.
+   * Order preserved.
+   */
+  readonly disclosures?: ReadonlyArray<IntegrityDisclosure>
 }
 
 /**
@@ -262,4 +343,7 @@ export interface CustomerConfig {
 
   /** Optional. Only set on customers with pre-chassis URL legacy. */
   readonly legacy?: LegacyConfig
+
+  /** Optional. Customer-specific integrity-page content. */
+  readonly integrity?: IntegrityConfig
 }

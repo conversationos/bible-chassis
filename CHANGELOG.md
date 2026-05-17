@@ -4,6 +4,66 @@ All notable changes to `@conversationos/bible-chassis` are recorded
 here. The format follows [Keep a Changelog](https://keepachangelog.com/)
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] — 2026-05-17
+
+**Phase 5B adoption release.** Three additive `CustomerConfig`
+extensions surfaced by the MiTL byte-for-byte verification pass.
+No breaking changes; every 1.0.0 customer keeps working unchanged.
+
+### Added in 1.1.0
+
+- `DomainConfig.seoCanonical?: string` — optional SEO-canonical URL
+  for dual-branded customers whose bible is mirrored on a network
+  surface and want the network mount to be the SEO-canonical (i.e.
+  the `<link rel="canonical">`, `og:url`, `og:image`, `twitter:image`
+  target) while keeping their own domain as the human-facing URL
+  (footer, integrity-page citations, JSON-LD `@id`). When unset,
+  `canonical` covers both surfaces. MiTL sets this to
+  `https://mornings.network/shows/mornings-in-the-lab/bible`.
+- `IntegrityConfig.disclosures?: ReadonlyArray<IntegrityDisclosure>`
+  — customer-specific disclosure sections rendered between
+  "Editions on the record" and "The verifier script" on the
+  `/integrity` page. Each entry is `{ title, body }` where `body`
+  is rendered as HTML so customers can include inline links and
+  `<code>` tags. Use this for retroactively-minted-edition
+  disclosures, signing-identity migration notes, or any other
+  customer-specific honesty statement that doesn't fit the
+  chassis-default integrity scaffolding.
+- `LegacyConfig.verifierScriptName?: string` — customer-specific
+  verifier shell-script filename to cite on the integrity page.
+  Defaults to `verify-edition.sh` (the chassis-native name). MiTL
+  sets `verify-issue.sh` to keep its published `docs/PROVENANCE.md`
+  citations and Rekor verifier instructions valid through the
+  chassis migration. The filename is purely a citation; it does
+  NOT change which commands the verifier runs.
+- `seoCanonicalUrl(config, path)` and `seoCanonicalRoot(config)`
+  helpers exported from `@conversationos/bible-chassis/build`.
+  Customers compose SEO metadata via these (and human-facing
+  surfaces via the existing `canonicalUrl` / `canonicalRoot`).
+- 15 new tests across `test/canonical.test.ts` (9) and
+  `test/integrity-page.test.tsx` (6). 102/102 tests passing.
+
+### Backwards compatibility
+
+- `1.0.0` consumers see no behavior change. All three new config
+  fields are optional; chassis falls back to `1.0.0` behavior when
+  they're unset.
+- `1.0.0` consumers can adopt the new fields one at a time without
+  re-signing any edition (none of these changes touch the signed-
+  bytes layer).
+
+### Why this release
+
+A byte-for-byte verification of the MiTL chassis migration found
+three real deltas against current production HTML that
+`bible-chassis@1.0.0` couldn't express cleanly. Rather than
+working around them in the MiTL consumer (which would force every
+future MiTL Network customer to copy the same workarounds), the
+platform-correct fix was to surface the underlying concepts in
+`CustomerConfig`. The result: dual-branded customers, customer-
+specific integrity disclosures, and pre-chassis verifier-script
+names are all first-class chassis concepts now.
+
 ## [1.0.0] — 2026-05-17
 
 **First stable release.** The chassis is functionally complete and
